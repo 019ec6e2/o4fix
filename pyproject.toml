@@ -24,8 +24,8 @@ research = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/scvsh/o4fix"
-Issues = "https://github.com/scvsh/o4fix/issues"
+Homepage = "https://github.com/019ec6e2/o4fix"
+Issues = "https://github.com/019ec6e2/o4fix/issues"
 
 [project.scripts]
 o4fix = "o4fix.cli:main"

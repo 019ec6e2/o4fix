@@ -14,15 +14,23 @@ into a copy of the file in place** — no remuxing, the video bits are
 untouched. Gyroflow then reads the repaired telemetry from the patched MP4
 transparently. It can also export the repaired gyro as a Gyroflow `gcsv` log.
 
+> [!IMPORTANT]
+> **Record with in-camera stabilization turned off** (RockSteady /
+> HorizonSteady OFF). Only then does the O4 Pro write the full-rate gyro
+> stream unbaked, with the video pixels unwarped — which is what makes a
+> clean repair + Gyroflow stabilization possible. With RockSteady on, the
+> corrupted motion is already rendered into the video and cannot be fully
+> undone (see [Recording modes](#recording-modes-and-what-gets-repaired)).
+
 ## Install
 
 ```bash
 # as a tool (recommended)
-uv tool install git+https://github.com/scvsh/o4fix
+uv tool install git+https://github.com/019ec6e2/o4fix
 # or
-pipx install git+https://github.com/scvsh/o4fix
+pipx install git+https://github.com/019ec6e2/o4fix
 # or plain pip
-pip install git+https://github.com/scvsh/o4fix
+pip install git+https://github.com/019ec6e2/o4fix
 ```
 
 Dependencies: Python ≥ 3.10, numpy, scipy. No ffmpeg required.
@@ -73,13 +81,15 @@ automatically:
 | **EIS off** | full-rate quaternions (1000 Hz unique) in the `djmd` track | robust increment filter + re-integration |
 | **EIS on** | per-frame quaternions (video fps) in the `dbgi` track | rotation-spline inpainting with per-window validation |
 
-**EIS off is the recommended workflow.** The video is unwarped, so feeding
-Gyroflow clean telemetry gives artifact-free stabilization.
+**EIS off (RockSteady/HorizonSteady disabled) is the required setup for the
+full fix.** The gyro data is written unbaked at full rate and the video is
+unwarped, so feeding Gyroflow clean telemetry gives artifact-free
+stabilization.
 
 **EIS on:** the fake motion was already rendered into the video by the
 in-camera stabilizer, so repairing the telemetry cannot undo warping that is
 baked into the pixels. The repair still cleans what Gyroflow sees, but expect
-limited improvement on such clips.
+limited improvement on such clips — for future flights, turn RockSteady off.
 
 ### EIS off: dense pipeline
 
