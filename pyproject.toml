@@ -1,0 +1,38 @@
+[project]
+name = "o4fix"
+version = "0.1.0"
+description = "Repair gyro/attitude artifacts (jitters, stumbles) in DJI O4 Pro footage"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["dji", "o4", "fpv", "gyroflow", "gyro", "stabilization", "telemetry"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+# used only by the exploratory scripts in research/
+research = [
+    "matplotlib>=3.8",
+    "opencv-python-headless>=4.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/scvsh/o4fix"
+Issues = "https://github.com/scvsh/o4fix/issues"
+
+[project.scripts]
+o4fix = "o4fix.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["o4fix"]

@@ -1,0 +1,17 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+dist/
+*.egg-info/
+uv.lock
+
+# macOS
+.DS_Store
+
+# footage and analysis artifacts (large / private)
+data/
+*.npz
+*.gcsv
+research/*.png
+research/*.txt
